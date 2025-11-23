@@ -64,6 +64,24 @@ public class ServiceMetier {
     public static List<Panne> getPannePersonneNonResolu(String email) {
         return ServiceDao.getPannePersonneNonResolu(email);
     }
+    public static boolean addMachine(Machine machine) {
+        // Validate machine data
+        if (machine == null ||
+                machine.getId_machine() == null || machine.getId_machine().isEmpty() ||
+                machine.getLibelle() == null || machine.getLibelle().isEmpty() ||
+                machine.getEmplacement() == null || machine.getEmplacement().isEmpty()) {
+            return false;
+        }
+
+        // Check if machine ID already exists
+        Machine existing = ServiceDao.getMachine(machine.getId_machine());
+        if (existing != null) {
+            return false; // Machine ID already exists
+        }
+
+        // Call DAO to save machine
+        return ServiceDao.addMachine(machine);
+    }
 
 
 }

@@ -26,6 +26,14 @@ public class HelloServlet extends HttpServlet {
             System.out.println("User not added successfully ");
             e.printStackTrace();
         }
+        try {
+            Machine machine= new Machine("D123","cafe","cuisine");
+            ServiceMetier.addMachine(machine);
+            System.out.println("machine added successfully ");
+        } catch (Exception e) {
+            System.out.println("machine not added successfully ");
+            e.printStackTrace();
+        }
         request.getRequestDispatcher("login.jsp").forward(request, response);
     }
 

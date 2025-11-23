@@ -12,7 +12,7 @@ import java.util.List;
 
 
 public class ServiceDao {
-    // In ServiceDAO.java
+
     public static boolean addEmployee(Employe employee) {
         Session session = HibernateUtil.getSession();
         Transaction transaction = null;
@@ -120,13 +120,38 @@ public class ServiceDao {
     public static List<Panne> getPannePersonneNonResolu(String email) {
         Session session = HibernateUtil.getSession();
         try {
-            String hql = "FROM Panne p WHERE p.employe.email = :email AND p.finPan IS NULL";
+            // Use JOIN FETCH to load relationships eagerly
+            String hql = "SELECT p FROM Panne p " +
+                    "LEFT JOIN FETCH p.machine " +
+                    "LEFT JOIN FETCH p.employe " +
+                    "WHERE p.employe.email = :email AND p.finPan IS NULL";
+
             Query<Panne> query = session.createQuery(hql, Panne.class);
             query.setParameter("email", email);
             return query.list();
         } catch (Exception e) {
             e.printStackTrace();
             return null;
+        } finally {
+            session.close();
+        }
+    }
+
+    public static boolean addMachine(Machine machine) {
+        Session session = HibernateUtil.getSession();
+        Transaction transaction = null;
+
+        try {
+            transaction = session.beginTransaction();
+            session.save(machine);
+            transaction.commit();
+            return true;
+        } catch (Exception e) {
+            if (transaction != null) {
+                transaction.rollback();
+            }
+            e.printStackTrace();
+            return false;
         } finally {
             session.close();
         }

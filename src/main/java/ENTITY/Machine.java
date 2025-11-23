@@ -11,8 +11,8 @@ public class Machine {
     private String Emplacement;
     private List<Panne> pannes;
 
-    public Machine(String idmachine, String idMachine, String libelle, String emplacement) {
-        id_machine = idMachine;
+    public Machine(String idmachine, String libelle, String emplacement) {
+        id_machine = idmachine;
         Libelle = libelle;
         Emplacement = emplacement;
         pannes=new ArrayList<>();
