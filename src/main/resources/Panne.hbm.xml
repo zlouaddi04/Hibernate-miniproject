@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC
+        "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+        "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+    <class name="ENTITY.Panne" table="pannes">
+        <!-- Primary key with auto-increment -->
+        <id name="numPan" column="num_pan" type="int">
+            <generator class="increment"/>
+        </id>
+
+        <!-- System date for declaration -->
+        <property name="datePan" type="timestamp" column="date_pan" not-null="true">
+        </property>
+
+        <!-- Description of the breakdown -->
+        <property name="descriptif" type="string" column="descriptif" not-null="true" length="500">
+        </property>
+
+        <!-- Resolution date (can be null initially) -->
+        <property name="finPan" type="timestamp" column="date_fin_pan" not-null="false">
+        </property>
+
+        <!-- Many-to-One relationship with Machine -->
+        <many-to-one name="machine" class="ENTITY.Machine" column="id_machine"
+                     not-null="true" cascade="save-update"/>
+
+        <!-- Many-to-One relationship with Employe (declarant) -->
+        <many-to-one name="employe" class="ENTITY.Employe" column="email_employe"
+                     not-null="true" cascade="save-update"/>
+
+    </class>
+</hibernate-mapping>

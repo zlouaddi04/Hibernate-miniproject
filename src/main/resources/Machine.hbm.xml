@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC
+        "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+        "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+    <class name="ENTITY.Machine" table="machine">
+        <!-- Primary key (String type) -->
+        <id name="id_machine" column="id_machine" type="string">
+            <generator class="assigned"/>
+        </id>
+
+        <!-- Machine label/name -->
+        <property name="libelle" type="string" column="libelle" not-null="true" length="100">
+        </property>
+
+        <!-- Machine location -->
+        <property name="emplacement" type="string" column="emplacement" not-null="true" length="100">
+        </property>
+
+        <!-- One-to-Many relationship with Panne -->
+        <bag name="pannes" inverse="true" lazy="true" cascade="save-update">
+            <key column="id_machine"/>
+            <one-to-many class="ENTITY.Panne"/>
+        </bag>
+
+    </class>
+</hibernate-mapping>

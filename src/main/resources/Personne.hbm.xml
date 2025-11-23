@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC
+        "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+        "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+    <class name="ENTITY.Personne" table="personne">
+        <id name="email" type="string" column="email">
+            <generator class="assigned"/>
+        </id>
+
+        <property name="nomPrenom" type="string" column="nomPrenom" length="100" not-null="true">
+        </property>
+
+        <property name="motPasse" type="string" column="mot_passe" not-null="true">
+        </property>
+
+
+        <joined-subclass name="ENTITY.Employe" table="employe">
+            <key column="email"/>  <!-- This links employe.email to personne.email -->
+            <property name="job" type="string" column="job" not-null="true">
+            </property>
+
+            <!-- One-to-Many relationship WITHOUT join table -->
+            <bag name="pannes" inverse="true" lazy="true" cascade="save-update">
+                <key column="email_employe"/>  <!-- Foreign key in PANNE table -->
+                <one-to-many class="ENTITY.Panne"/>
+            </bag>
+        </joined-subclass>
+    </class>
+</hibernate-mapping>
